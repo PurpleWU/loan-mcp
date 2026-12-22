@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "generated_from": "data/cases.source.json",
+  "generated_by": "tools/build_cases.py",
+  "notice": "本文件由脚本生成，请勿手改。判例参数来自公开报道与投诉平台的原文，computed 字段是按本包计算口径复算的结果，可重跑脚本核对。scope=none 的条目表示原文参数不足以复算，仅作定性参考。",
+  "count": 18,
+  "cases": [
+    {
+      "id": "SC-001",
+      "title": "联众优车·2018款哈弗（黑龙江赵先生）",
+      "source_name": "澎湃新闻 / WEMONEY研究室",
+      "source_url": "https://m.thepaper.cn/newsDetail_forward_18337686",
+      "source_date": "2022-05-31",
+      "car_price": 80000,
+      "down_payment": 15000,
+      "contract_amount": 89600,
+      "monthly_payment": 2783,
+      "months": 36,
+      "upfront_paid": 2000,
+      "quoted_rate_pct": 7.4,
+      "fee_items": {
+        "GPS服务费": 6500,
+        "平台服务费": 14100,
+        "保险费": 4000
+      },
+      "claim": "业务员承诺融资尾款6.5万，正式合同贷款金额变为8.96万；客户另已交2000元GPS费，合同中又出现6500元GPS费用。",
+      "data_quality": "complete",
+      "computed": {
+        "real_principal": 65000.0,
+        "inflated_amount": 24600.0,
+        "net_received": 63000.0,
+        "total_paid": 102188.0,
+        "contract_apr": 7.66,
+        "contract_apr_simple": 7.4,
+        "real_cost_apr": 38.63,
+        "real_cost_apr_simple": 33.11,
+        "gap_pct": 30.97,
+        "fair_payment": 2018.92,
+        "overpay_total": 27506.97,
+        "quoted_rate_pct": 7.4,
+        "contract_apr_vs_quoted_pct": 0.26
+      },
+      "calculated_scope": "full",
+      "missing": []
+    },
+    {
+      "id": "SC-002",
+      "title": "优信·捷豹XFL（成都王女士）",
+      "source_name": "中国消费者报",
+      "source_url": "http://m.toutiao.com/group/6890376854289678861",
+      "source_date": "2020-11-02",
+      "car_price": 234000,
+      "down_payment": 25675,
+      "contract_amount": 270665,
+      "monthly_payment": 6671.43,
+      "months": 48,
+      "upfront_paid": 0,
+      "quoted_rate_pct": 8.5,
+      "fee_items": {
+        "技术服务费": 5413,
+        "交易服务费": 36737,
+        "安全保障服务费": 5815,
+        "代办服务费": 600,
+        "保险费": 8000
+      },
+      "claim": "谈定车价23.4万、贷款23万，签约时签空白合同，事后电子合同显示贷款27.0665万。",
+      "data_quality": "complete",
+      "computed": {
+        "real_principal": 208325.0,
+        "inflated_amount": 62340.0,
+        "net_received": 208325.0,
+        "total_paid": 320228.64,
+        "contract_apr": 8.84,
+        "contract_apr_simple": 8.5,
+        "real_cost_apr": 25.52,
+        "real_cost_apr_simple": 22.95,
+        "gap_pct": 16.69,
+        "fair_payment": 5134.86,
+        "overpay_total": 73755.58,
+        "quoted_rate_pct": 8.5,
+        "contract_apr_vs_quoted_pct": 0.34
+      },
+      "calculated_scope": "full",
+      "missing": []
+    },
+    {
+      "id": "SC-003",
+      "title": "瓜子融资租赁·红旗轿车",
+      "source_name": "黑猫投诉",
+      "source_url": "https://tousu.sina.cn/complaint/union_index?keyword=%E9%80%80%E6%AC%BE&sn=G17395713746&type=1",
+      "source_date": "2026-04-26",
+      "car_price": 41300,
+      "down_payment": 0,
+      "contract_amount": 44306.5,
+      "monthly_payment": 1646.14,
+      "months": 36,
+      "upfront_paid": 0,
+      "quoted_rate_pct": 21.65,
+      "fee_items": {
+        "融保额": 1400,
+        "延保服务费": 1606.5
+      },
+      "claim": "真实融资本金41300元，被捆绑融保额与延保服务费共3006.5元后总额虚增至44306.5元；合同标称年化21.65%，客户按IRR核算为25.2%。",
+      "data_quality": "complete",
+      "computed": {
+        "real_principal": 41300.0,
+        "inflated_amount": 3006.5,
+        "net_received": 41300.0,
+        "total_paid": 59261.04,
+        "contract_apr": 21.92,
+        "contract_apr_simple": 19.98,
+        "real_cost_apr": 28.31,
+        "real_cost_apr_simple": 25.19,
+        "gap_pct": 6.39,
+        "fair_payment": 1534.44,
+        "overpay_total": 4021.27,
+        "quoted_rate_pct": 21.65,
+        "contract_apr_vs_quoted_pct": 0.27
+      },
+      "calculated_scope": "full",
+      "missing": []
+    },
+    {
+      "id": "SC-004",
+      "title": "联众优车·领克03（云南壹鑫鑫汽车）",
+      "source_name": "黑猫投诉（联众优车投诉页）",
+      "source_url": "http://cq.tousu.sina.com.cn/company/view/?couid=7369228886",
+      "source_date": "2026-12-17",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 58000,
+      "monthly_payment": 2096.55,
+      "months": 36,
+      "upfront_paid": null,
+      "quoted_rate_pct": null,
+      "fee_items": {},
+      "claim": "业务员口头称普通车贷、月利息五厘多，实际办理为融资租赁，账单显示为租金。",
+      "data_quality": "contract_only",
+      "computed": {
+        "contract_apr": 19.55,
+        "contract_apr_simple": 17.99,
+        "total_paid": 75475.8
+      },
+      "calculated_scope": "contract_only",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "真实应贷本金（原文未给出车价与首付，故不给 inflated_amount）"
+      ]
+    },
+    {
+      "id": "SC-005",
+      "title": "联众优车·大庆塞车小镇（6万办成6.808万）",
+      "source_name": "黑猫投诉（联众优车投诉页）",
+      "source_url": "http://cq.tousu.sina.com.cn/company/view/?couid=7369228886",
+      "source_date": "2026-12-16",
+      "car_price": 60000,
+      "down_payment": null,
+      "contract_amount": 68080,
+      "monthly_payment": null,
+      "months": null,
+      "upfront_paid": null,
+      "quoted_rate_pct": null,
+      "fee_items": {},
+      "claim": "谎称四大行车贷、隐瞒融资租赁性质，6万车贷办成融资总额68080元；逾期每日0.05%利息加0.05%违约金。",
+      "data_quality": "partial",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "down_payment",
+        "monthly_payment",
+        "months"
+      ]
+    },
+    {
+      "id": "SC-006",
+      "title": "联众优车·28380元贷款砍头息",
+      "source_name": "黑猫投诉（砍头息合集）",
+      "source_url": "https://tousu.sina.cn/complaint/union_index?keyword=%E7%A0%8D%E5%A4%B4%E6%81%AF&sn=G17358101240&type=2",
+      "source_date": "2026-05-29",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 28380,
+      "monthly_payment": 1100,
+      "months": 36,
+      "upfront_paid": 1000,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "服务费（放款时扣除）": 1000
+      },
+      "claim": "贷款28380元，先交1000元服务费实际到手27380元；已还两期约2200元，要求结清须付29000元，客户自算年利率达86%。月供原文为「1100余元」，此处按1100取值。",
+      "data_quality": "approx_payment",
+      "computed": {
+        "contract_apr": 25.7,
+        "contract_apr_simple": 23.1,
+        "total_paid": 40600.0,
+        "net_received": 27380.0,
+        "real_cost_apr": 29.06,
+        "real_cost_apr_simple": 25.78,
+        "gap_pct": 3.35
+      },
+      "calculated_scope": "contract_only",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "真实应贷本金（原文未给出车价与首付，故不给 inflated_amount）"
+      ]
+    },
+    {
+      "id": "SC-007",
+      "title": "联众优车·11200元贷款扣800服务费",
+      "source_name": "黑猫投诉（砍头息合集）",
+      "source_url": "https://tousu.sina.cn/complaint/union_index?keyword=%E7%A0%8D%E5%A4%B4%E6%81%AF&sn=G17358101240&type=2",
+      "source_date": "2026-05-25",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 11200,
+      "monthly_payment": 439.35,
+      "months": 36,
+      "upfront_paid": 800,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "服务费（放款时直接扣除）": 800
+      },
+      "claim": "合同金额11200元，放款时直接扣800元服务费，实际到手10400元；客户核算真实年化接近30%。",
+      "data_quality": "complete_net",
+      "computed": {
+        "contract_apr": 26.81,
+        "contract_apr_simple": 23.99,
+        "total_paid": 16616.6,
+        "net_received": 10400.0,
+        "real_cost_apr": 33.99,
+        "real_cost_apr_simple": 29.62,
+        "gap_pct": 7.18
+      },
+      "calculated_scope": "contract_only",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "真实应贷本金（原文未给出车价与首付，故不给 inflated_amount）"
+      ]
+    },
+    {
+      "id": "SC-008",
+      "title": "联众优车·盛熙车世界（2.75万车虚增5500）",
+      "source_name": "黑猫投诉（虚增本金合集）",
+      "source_url": "https://tousu.sina.cn/complaint/union_index?keyword=%E8%99%9A%E5%A2%9E%E6%9C%AC%E9%87%91&sn=G17395678909&type=2",
+      "source_date": "2026-05-19",
+      "car_price": 27500,
+      "down_payment": 0,
+      "contract_amount": 33000,
+      "monthly_payment": 1115,
+      "months": 36,
+      "upfront_paid": 6260,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "提车当天强制收费（GPS/服务费等）": 6260
+      },
+      "claim": "合同标价27500元，提车当天强制另付6260元且无发票无明细；贷款机构认定本金33000元，比车价高5500元。",
+      "data_quality": "complete",
+      "computed": {
+        "real_principal": 27500.0,
+        "inflated_amount": 5500.0,
+        "net_received": 21240.0,
+        "total_paid": 46400.0,
+        "contract_apr": 14.02,
+        "contract_apr_simple": 13.19,
+        "real_cost_apr": 59.12,
+        "real_cost_apr_simple": 47.36,
+        "gap_pct": 45.09,
+        "fair_payment": 929.17,
+        "overpay_total": 6690.0
+      },
+      "calculated_scope": "full",
+      "missing": []
+    },
+    {
+      "id": "SC-009",
+      "title": "联众优车·17460元贷款（4期后结清仍欠1.68万）",
+      "source_name": "黑猫投诉（联众优车投诉页）",
+      "source_url": "http://cq.tousu.sina.com.cn/company/view/?couid=7369228886",
+      "source_date": "2026-12-14",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 17460,
+      "monthly_payment": 684.91,
+      "months": 36,
+      "upfront_paid": null,
+      "quoted_rate_pct": null,
+      "fee_items": {},
+      "claim": "用款17460元，还了4期共2739.64元，结清仍须还16801.44元。",
+      "data_quality": "contract_only",
+      "computed": {
+        "contract_apr": 26.81,
+        "contract_apr_simple": 23.99,
+        "total_paid": 24656.76
+      },
+      "calculated_scope": "contract_only",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "真实应贷本金（原文未给出车价与首付，故不给 inflated_amount）"
+      ]
+    },
+    {
+      "id": "SC-010",
+      "title": "联众优车·25100元贷款扣1000元费用",
+      "source_name": "黑猫投诉（联众优车投诉页）",
+      "source_url": "http://cq.tousu.sina.com.cn/company/view/?couid=7369228886",
+      "source_date": "2026-12-17",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 25100,
+      "monthly_payment": 948,
+      "months": 36,
+      "upfront_paid": 1000,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "贷款费用": 1000
+      },
+      "claim": "贷款25100元、收1000元贷款费用，实际到手24100元；还6期共5688元后，结清金额仍为23647.35元。",
+      "data_quality": "complete_net",
+      "computed": {
+        "contract_apr": 23.37,
+        "contract_apr_simple": 21.18,
+        "total_paid": 35128.0,
+        "net_received": 24100.0,
+        "real_cost_apr": 27.07,
+        "real_cost_apr_simple": 24.2,
+        "gap_pct": 3.7
+      },
+      "calculated_scope": "contract_only",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "真实应贷本金（原文未给出车价与首付，故不给 inflated_amount）"
+      ]
+    },
+    {
+      "id": "SC-011",
+      "title": "优信·雪佛兰科鲁兹（8.35万车贷9.3167万）",
+      "source_name": "黑猫投诉",
+      "source_url": "https://tousu.sina.cn/complaint/union_index?sn=17377269064&type=1&keyword=%E9%80%80%E6%AC%BE",
+      "source_date": "2026-12-04",
+      "car_price": 83500,
+      "down_payment": 11210,
+      "contract_amount": 93167,
+      "monthly_payment": null,
+      "months": 48,
+      "upfront_paid": null,
+      "quoted_rate_pct": 8.3,
+      "fee_items": {},
+      "claim": "全价83500元、首付11210元、剩余72290元贷款，合同贷款金额却为93167元，年利率8.3%，合同签署地为客户从未去过的成都。",
+      "data_quality": "partial",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "monthly_payment"
+      ]
+    },
+    {
+      "id": "SC-012",
+      "title": "联众优车·马自达（4.5万车贷5.28万，广州叶先生）",
+      "source_name": "澎湃新闻 / WEMONEY研究室",
+      "source_url": "https://m.thepaper.cn/newsDetail_forward_18337686",
+      "source_date": "2022-05-31",
+      "car_price": 45000,
+      "down_payment": null,
+      "contract_amount": 52800,
+      "monthly_payment": null,
+      "months": null,
+      "upfront_paid": 7600,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "车辆尾款": 41000,
+        "保险费": 4700,
+        "车杂费": 4100,
+        "GPS服务费": 2500,
+        "其他": 500
+      },
+      "claim": "车价4.5万，业务员承诺只贷4.5万，最终贷款52800元；客户贷款前已另交2500元GPS费和5100元保险费，合同里这两项又出现一次。",
+      "data_quality": "partial",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "down_payment",
+        "monthly_payment",
+        "months"
+      ]
+    },
+    {
+      "id": "SC-013",
+      "title": "长城滨银·义乌二手车分期（虚报车价）",
+      "source_name": "黑猫投诉",
+      "source_url": "https://tousu.sina.com.cn/complaint/view/17398248510",
+      "source_date": "2026-06-06",
+      "car_price": 102000,
+      "down_payment": 14300,
+      "contract_amount": 90200,
+      "monthly_payment": null,
+      "months": 48,
+      "upfront_paid": 2500,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "GPS设备费与手续杂费（含在首付内）": 2500
+      },
+      "claim": "真实成交价102000元、首付14300元（含2500元杂费），合规贷款本金应为88500元；金融方在合同中虚报车辆总价130000元、虚假填报首付40100元，并约定提前还款收剩余本金5%。",
+      "data_quality": "partial",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "monthly_payment"
+      ]
+    },
+    {
+      "id": "SC-014",
+      "title": "联众优车·3万元办成3.418万（含3600元GPS）",
+      "source_name": "黑猫投诉",
+      "source_url": "https://tousu.sina.cn/complaint/union_index?keyword=%E6%AC%BA%E8%AF%88&sn=17366456596&type=2",
+      "source_date": "2026-06-09",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 34180,
+      "monthly_payment": null,
+      "months": null,
+      "upfront_paid": null,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "GPS费用（称已含在融资金额内）": 3600
+      },
+      "claim": "说好贷款3万，实际办成34180元；贷后又称有3600元GPS费，向资金方核实并无此费用。",
+      "data_quality": "partial",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "monthly_payment",
+        "months"
+      ]
+    },
+    {
+      "id": "SC-015",
+      "title": "联众优车·4万元变4.53万（多贷4180元）",
+      "source_name": "黑猫投诉",
+      "source_url": "https://tousu.sina.cn/complaint/union_index?keyword=%E6%AC%BA%E8%AF%88&sn=17366456596&type=2",
+      "source_date": "2026-06-09",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 45300,
+      "monthly_payment": null,
+      "months": null,
+      "upfront_paid": 2000,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "服务费": 2000
+      },
+      "claim": "2024年9月贷款4万购车，办理前另收2000元服务费；提前还款时发现贷款金额变为45300元。",
+      "data_quality": "partial",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "monthly_payment",
+        "months"
+      ]
+    },
+    {
+      "id": "SC-016",
+      "title": "联众优车·虚增本金2.01万（2026年12月14日）",
+      "source_name": "黑猫投诉",
+      "source_url": "https://tousu.sina.com.cn/complaint/view/17403524736",
+      "source_date": "2026-12-14",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": null,
+      "monthly_payment": null,
+      "months": null,
+      "upfront_paid": null,
+      "quoted_rate_pct": null,
+      "fee_items": {},
+      "claim": "2026年4月9日购二手车，本欲办按揭贷款，结果办成租赁合同，并以各种费用为由虚增本金多贷20100元。投诉金额20100元。",
+      "data_quality": "qualitative",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "contract_amount",
+        "monthly_payment",
+        "months"
+      ]
+    },
+    {
+      "id": "SC-017",
+      "title": "联众优车·合同虚写（实放7万写成8.3万）",
+      "source_name": "黑猫投诉（虚增本金合集）",
+      "source_url": "https://tousu.sina.cn/complaint/union_index?keyword=%E8%99%9A%E5%A2%9E%E6%9C%AC%E9%87%91&sn=G17395678909&type=2",
+      "source_date": "2026-05-19",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 83000,
+      "monthly_payment": null,
+      "months": 48,
+      "upfront_paid": null,
+      "quoted_rate_pct": null,
+      "fee_items": {},
+      "claim": "实际放款仅7万元，合同被虚写成8.3万元，48期总还款高达9.98万元，多出1.3万客服不解释去向、未开票。",
+      "data_quality": "partial",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "monthly_payment"
+      ]
+    },
+    {
+      "id": "SC-018",
+      "title": "联众优车·阴阳合同（杂费计入本金计息）",
+      "source_name": "黑猫投诉（长城滨银同类结构）",
+      "source_url": "https://tousu.sina.com.cn/complaint/view/17398248510",
+      "source_date": "2026-06-06",
+      "car_price": null,
+      "down_payment": null,
+      "contract_amount": 90200,
+      "monthly_payment": null,
+      "months": 48,
+      "upfront_paid": null,
+      "quoted_rate_pct": null,
+      "fee_items": {
+        "购车杂费计入本金": 1700
+      },
+      "claim": "实际放款90200元，凭空把本应在首付中结清的1700元杂费纳入贷款本金并全额计息；另约定剩余本金提前还款收5%费用。",
+      "data_quality": "partial",
+      "computed": {},
+      "calculated_scope": "none",
+      "missing": [
+        "car_price",
+        "down_payment",
+        "monthly_payment"
+      ]
+    }
+  ]
+}

@@ -35,11 +35,22 @@ def selftest() -> int:
         ("initialize", _rpc("initialize", {"protocolVersion": "2025-06-18"}, 1),
          lambda r: "serverInfo" in r["result"]),
         ("tools/list", _rpc("tools/list", rid=2),
-         lambda r: len(r["result"]["tools"]) == 4),
+         lambda r: len(r["result"]["tools"]) == 7),
         ("tools/call", _rpc("tools/call", {
             "name": "loan_payment",
             "arguments": {"principal": 100000, "annual_rate": 6, "months": 36},
         }, 3), lambda r: "monthly_payment" in r["result"]["content"][0]["text"]),
+        ("tools/call:true_cost", _rpc("tools/call", {
+            "name": "true_cost",
+            "arguments": {
+                "car_price": 80000, "down_payment": 15000, "contract_amount": 89600,
+                "monthly_payment": 2783, "months": 36,
+            },
+        }, 4), lambda r: "inflated_amount" in r["result"]["content"][0]["text"]),
+        ("tools/call:case_lookup", _rpc("tools/call", {
+            "name": "case_lookup",
+            "arguments": {"limit": 1},
+        }, 5), lambda r: "library_total" in r["result"]["content"][0]["text"]),
     ]
     for label, req, predicate in checks:
         resp = server.handle(req)
@@ -48,7 +59,7 @@ def selftest() -> int:
               f"{json.dumps(resp, ensure_ascii=False)[:110]}")
         if not ok:
             return 1
-    print("\n自检通过：协议三件套 + 4 个工具 available")
+    print("\n自检通过：协议三件套 + 7 个工具 available")
     return 0
 
 

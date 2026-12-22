@@ -1,139 +1,193 @@
 # loan-mcp
 
-贷款测算 MCP 服务。零第三方依赖，纯标准库，可以 stdio 本地跑，也可以挂 HTTP 托管。
+<img src="https://raw.githubusercontent.com/PurpleWU/loan-mcp/main/assets/icon_v2.png" width="96" align="right" alt="loan-mcp">
 
-## 项目简介
+贷款测算 MCP 服务。零第三方依赖，纯标准库，可 stdio 本地跑，也可挂 HTTP 托管。
+线上实例：<https://modelscope.cn/mcp/servers/beady1231/loan-mcp>
 
-销售给你的贷款方案，最爱说「月费率 0.5%」。听起来年化 6%，把现金流摆开算，真实年化 11.66%。差的不是 5 个点，是你判断这笔钱贵不贵的依据。这个工具只做一件事：把各种口径换算成同一把尺子。
+## 它解决什么问题
 
-四个工具：
+销售说「月费率 0.5%，年化才 6%」。把现金流摊开，真实年化 11.66%。
+问题不在利率假，在于**口径没对齐**：一个按费率乘 12 说，一个按 IRR 算，
+两个数各自都对，但对不上，于是谁也没法说服谁。
+
+这个工具做三件事：
+
+1. 把各种口径换算到同一把尺子，并且**两个尺子都给**，不替你选。
+2. 遇到「车价 8 万、合同写 8.96 万」这种结构，把虚增的本金单独拎出来，让差额自己说话。
+3. 给一组公开投诉的真实参数，让你能对照「我这个情况，别人算出来是多少、最后认定了什么」。
+
+## 七个工具
 
 | 工具 | 解决什么 | 主要返回 |
 | --- | --- | --- |
-| `loan_payment` | 月供多少、总共还多少利息。支持等额本息 / 等额本金 | 月供、总还款、总利息；等额本金额外给首末月供与每月递减 |
-| `true_apr` | 「月费率 X%」还原成真实年化（按现金流算 IRR，复利年化） | 月供、总手续费、月 IRR、年化百分比 |
-| `prepay_saving` | 提前还一部分，保持月供不变缩期，能省多少、少还几个月 | 剩余本金、原剩余利息、新剩余利息、节省额、缩短月数 |
-| `loan_limits` | 月收入能撑多少贷款（先按月供收入比算月供，再反推本金） | 可承受月供、可贷本金 |
+| `loan_payment` | 月供多少、总共多少利息。等额本息 / 等额本金 | 月供、总还款、总利息；等额本金额外给首末月供与递减额 |
+| `true_apr` | 「月费率 X%」还原真实年化 | 月供、总手续费、月 IRR、复利年化、单利年化 |
+| `prepay_saving` | 提前还一部分、月供不变缩期，省多少、少还几期 | 剩余本金、原/新剩余利息、节省额、缩短月数 |
+| `loan_limits` | 月收入能撑多少贷款 | 可承受月供、可贷本金 |
+| `true_cost` | 车价 / 首付 / 合同额 / 月供拆开，看本金是否被虚增 | 真实应贷、虚增额、合同口径年化、真实成本年化、公平月供、多付总额 |
+| `balance_schedule` | 逐期还欠多少，叠加你自己给的车辆估值看负资产 | 逐期余额、残值锚点插值、首次负资产期数 |
+| `case_lookup` | 检索内置的真实判例库 | 案例参数、来源链接、按本工具口径复算的结果 |
 
-口径说明：年化用复利 `(1+r)^12-1`，不是乘 12；剩余本金用年金公式，不用「本金 × 剩余比例」近似——等额本息前期利息占比高，近似会把提前还款的收益算少。
+## 口径：为什么必须显式
 
-利率入参宽容：`annual_rate` 传 `6` 或 `0.06` 都按 6% 处理；月费率传 `0.5` 或 `0.005` 都按 0.5% 处理。
+同一笔 10 万、6%、36 期，按名义年化算月供 **3042.19**，按复利算 **3035.00**。
+两个都是「6%」，差 7 块钱。差异来自月利率怎么取：
 
-## 部署指南
+- `nominal`（默认）：年化 ÷ 12。银行报价、合同条款常用。
+- `effective`：`(1+年化)^(1/12)-1`。央行〔2021〕第3号要求的 IRR 口径。
+
+所有工具都接受 `rate_basis` 参数，返回值里带上 `rate_basis` 回显，
+不让你猜我刚才用的是哪个。年化结果也同时给两个：
+
+| 字段 | 算法 | 谁在用 |
+| --- | --- | --- |
+| `*_apr` | `(1+月利率)^12-1`，复利 | 央行口径、监管认定、法院采信 |
+| `*_apr_simple` | 月利率 × 12，单利 | 投诉平台自述、销售话术、部分媒体报道 |
+
+这不是凑数。瓜子融资租赁那个案子，投诉原文写「合同标称 21.65%，真实 IRR 25.2%」。
+用本工具复算：合同口径 21.92%（复利）/ 19.98%（单利），真实成本 28.31%（复利）/
+**25.19%（单利）**。25.19 对上 25.2，误差 0.01 个百分点——投诉方用的是单利乘 12。
+工具如果只给一个数，这个案子永远说不清。
+
+## 判例库
+
+`case_lookup` 里的案例全部来自公开报道与投诉平台的原文，**没有一个数字是推算补全的**。
+
+- 原始参数（只含原文出现的事实）放在 `data/cases.source.json`，缺项一律 `null`。
+- 计算结果由 `tools/build_cases.py` 从参数重跑得出，写进 `src/loan_mcp/cases.json`。
+- 想核对任何一个数字：`python tools/build_cases.py`，看 `computed` 是否与参数一致。
+
+18 条有效案例（另有 2 条重复样本保留在源文件里做去重审计），按可计算程度分三档：
+
+| 档位 | 条数 | 含义 |
+| --- | --- | --- |
+| `full` | 4 | 车价、首付、合同额、月供、期数齐全，能完整拆出虚增额与真实成本 |
+| `contract_only` | 5 | 只有合同额与月供，能算合同口径年化与净到手年化，不能算虚增额 |
+| `none` | 9 | 原文参数不足以复算，只保留事实与主张，不做任何计算 |
+
+几条能直接对照的：
+
+| 案例 | 参数 | 合同口径 | 真实成本 | 差额 |
+| --- | --- | --- | --- | --- |
+| SC-001 联众优车·哈弗 | 车 8 万 / 首付 1.5 万 / 合同 8.96 万 / 月供 2783 / 36 期 | 7.66% | 38.63% | 30.97pct |
+| SC-002 优信·捷豹 XFL | 车 23.4 万 / 首付 2.5675 万 / 合同 27.0665 万 / 月供 6671.43 / 48 期 | 8.84% | 25.52% | 16.69pct |
+| SC-003 瓜子融资租赁 | 本金 41300 / 捆绑 3006.5 / 合同 44306.5 / 月供 1646.14 / 36 期 | 21.92% | 28.31% | 6.39pct |
+| SC-008 联众优车·盛熙 | 车 2.75 万 / 合同 3.3 万 / 月供 1115 / 36 期 / 另付 6260 | 14.02% | 59.12% | 45.09pct |
+
+所有数字均取自 `cases.json`，改参数后重跑脚本即可更新。
+
+SC-001 那行有个值得注意的自证：机构在合同上标称的年化是 7.4%，
+本工具按合同额与月供反解出的单利年化恰好是 **7.40%**，复利 7.66%。
+说明算法与机构是同一套，没算错——问题只出在本金从 6.5 万变成了 8.96 万。
+
+来源逐条可查：澎湃新闻、中国消费者报、黑猫投诉。URL 都在 `cases.source.json` 的
+`source_url` 字段里，引用时请一并带上日期。
+
+### 它不做什么
+
+**不预测残值。** 三年保值率这种数据是车300、精真估这类数据商的生意，本工具没有那个数据源，
+也不假装有。`balance_schedule` 的残值列必须由调用方给出，锚点之间只做线性插值并标
+`interpolated: true`，没有锚点就只输出余额表、`underwater_from` 返回 `null`。
+
+**不给「准确率」。** 没有机器学习模型，没有回测，所有输出都是确定的公式推导，
+输入相同则输出必相同。
+
+**不顺着情绪给数。** SC-006 那位投诉人自述年化 86%，按标准口径复算是合同 25.70%、
+净到手 29.06%，差得远。但工具照实给——如果为了让投诉人高兴而把口径调松，这个工具就废了。
+真实的差距在别处：他 28380 元贷款放款时先扣 1000 元，实际到手 27380 元，
+这一层「砍头息」在年化上只体现 3.35 个百分点，真正扎人的是 36 期要还 39600 元。
+
+## 部署
 
 要求 Python ≥ 3.10，无第三方依赖。
 
 ```bash
-git clone <repo> && cd loan-mcp
-pip install -e .
+pip install loan-mcp          # PyPI
+uvx loan-mcp                  # 不安装直接跑
 ```
 
-本地标准输入输出（Cursor / Claude Desktop 这类客户端用）：
-
-```bash
-python -m loan_mcp
-```
-
-HTTP 模式（托管用，默认 7860 端口）：
-
-```bash
-python -m loan_mcp --http --port 7860
-```
-
-自检（不连客户端，把 initialize / tools/list / tools/call 走一遍）：
-
-```bash
-python -m loan_mcp --selftest
-```
-
-Docker（云端托管用，仓库根目录已带 Dockerfile，监听 7860）：
-
-```bash
-docker build -t loan-mcp .
-docker run -p 7860:7860 loan-mcp
-curl -s localhost:7860/health
-```
-
-客户端配置示例（stdio）：
+stdio 客户端（Cursor / Claude Desktop）：
 
 ```json
 {
   "mcpServers": {
-    "loan-mcp": {
-      "command": "python",
-      "args": ["-m", "loan_mcp"]
-    }
+    "loan-mcp": { "command": "uvx", "args": ["loan-mcp"] }
   }
 }
 ```
 
-HTTP 端点：`POST /mcp` 收 JSON-RPC 2.0；`GET /health` 返回服务状态与工具清单。Accept 里带 `text/event-stream` 时回 SSE，否则回 JSON。
-
-测试：
-
-```bash
-pip install -e ".[dev]"
-pytest --cov=loan_mcp
-```
-
-当前 52 个用例，覆盖率 94%（calc 100% / tools 95% / server 95% / http_app 91%）。
+HTTP 模式（默认 7860 端口）：`python -m loan_mcp --http --port 7860`
+端点：`POST /mcp` 收 JSON-RPC 2.0；`GET /health` 返回状态与工具清单。
+自检：`python -m loan_mcp --selftest`（走一遍 initialize / tools/list / 五个 tools/call）。
 
 ## 使用示例
 
-**一、10 万、6%、36 期，月供多少**
+**一、10 万、6%、36 期，两个口径各是多少**
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
-  "name":"loan_payment",
-  "arguments":{"principal":100000,"annual_rate":6,"months":36}}}
+{"name":"loan_payment","arguments":{"principal":100000,"annual_rate":6,"months":36}}
+{"name":"loan_payment","arguments":{"principal":100000,"annual_rate":6,"months":36,"rate_basis":"effective"}}
 ```
 
-返回月供 3042.19，总利息 9518.97。
+3042.19 / 总利息 9518.97；复利口径 3035.00 / 9259.91。
 
-**二、销售说「月费率 0.5%，36 期」，真实年化多少**
+**二、销售说「月费率 0.5%，36 期」**
 
 ```json
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{
-  "name":"true_apr",
-  "arguments":{"principal":100000,"months":36,"monthly_fee_rate":0.5}}}
+{"name":"true_apr","arguments":{"principal":100000,"months":36,"monthly_fee_rate":0.5}}
 ```
 
-返回月供 3277.78、总手续费 18000、月 IRR 0.92%、**真实年化 11.66%**。名义年化 6% 是把费率乘 12 得来的，不是资金成本。
+月供 3277.78，总手续费 18000，复利年化 **11.66%**，单利年化 11.08%。都不是 6%。
 
-**三、还了 12 期，提前还 3 万能省多少**
+**三、车价 8 万、合同 8.96 万、月供 2783**
 
 ```json
-{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{
-  "name":"prepay_saving",
-  "arguments":{"principal":100000,"annual_rate":6,"months":36,
-               "paid_months":12,"prepay_amount":30000}}}
+{"name":"true_cost","arguments":{
+  "car_price":80000,"down_payment":15000,"contract_amount":89600,
+  "monthly_payment":2783,"months":36}}
 ```
 
-返回剩余本金 68640.66，原剩余利息 4371.90，提前还后利息 1381.27，**省 2990.63 元，少还 10.8 个月**。
+真实应贷 65000，虚增 24600，合同口径 7.66%，真实成本 35.36%，
+按同利率本该月供 2018.92，36 期合计多付 27506.97 元。
+（若把另付的 2000 元 GPS 费也传进 `upfront_paid`，真实成本升到 38.63%。）
 
-**四、月入 1 万，能贷多少**
+**四、我这情况有没有类似的**
 
 ```json
-{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{
-  "name":"loan_limits",
-  "arguments":{"monthly_income":10000,"annual_rate":6,"months":36}}}
+{"name":"case_lookup","arguments":{"keyword":"联众优车","min_gap_pct":20}}
 ```
 
-默认月供收入比 40%，月供 4000，可贷本金约 13.15 万。
+返回差额 ≥20 个百分点的联众优车案例，带来源链接与缺失字段说明。
 
 ## 结构
 
 ```
 src/loan_mcp/
-  calc.py      纯函数：月供、IRR、剩余本金、提前还款、可贷额度
-  tools.py     工具定义与 handler（进程内执行，不起子进程）
-  server.py    JSON-RPC 2.0 分发：initialize / tools/list / tools/call / ping
-  http_app.py  HTTP 传输层：POST /mcp（JSON 或 SSE）、GET /health
-  __main__.py  CLI：stdio / --http / --selftest
+  calc.py        纯函数：双口径月利率、月供、IRR、剩余本金、真实成本、余额表
+  cases.py       判例库读取与检索（只读，不产生新数字）
+  cases.json     由 build_cases.py 生成，勿手改
+  tools.py       工具定义与 handler（进程内执行，不起子进程）
+  server.py      JSON-RPC 2.0 分发
+  http_app.py    HTTP 传输层
+  __main__.py    CLI：stdio / --http / --selftest
+data/
+  cases.source.json   判例原始参数，只放原文事实
+tools/
+  build_cases.py      参数 → computed，产出 cases.json
 tests/
-  test_calc.py    数学基准与边界（24 例）
-  test_server.py  协议分发、错误分层、HTTP 传输（28 例）
+  test_calc.py     数学基准与边界
+  test_server.py   协议分发、错误分层、HTTP 传输
+  test_v011.py     口径切换、真实成本、余额表、判例库
 ```
+
+测试：`pip install -e ".[dev]" && pytest`
+
+## 数据与免责
+
+案例参数摘自公开报道与投诉平台，版权归原作者；本工具只做参数复算，不代表对任何机构
+违法与否的认定，也不构成法律或投资建议。监管依据：中国人民银行公告〔2021〕第3号
+《关于明确贷款年化利率计算方式的公告》。
 
 ## License
 

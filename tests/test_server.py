@@ -47,7 +47,8 @@ def test_ping(server):
 def test_tools_list(server):
     tools = server.handle(rpc("tools/list"))["result"]["tools"]
     assert {t["name"] for t in tools} == {
-        "loan_payment", "true_apr", "prepay_saving", "loan_limits"
+        "loan_payment", "true_apr", "prepay_saving", "loan_limits",
+        "true_cost", "balance_schedule", "case_lookup",
     }
     for t in tools:
         assert t["description"]
@@ -175,7 +176,7 @@ def test_http_health(http_base):
     with urllib.request.urlopen(f"{http_base}/health") as r:
         data = json.loads(r.read())
     assert data["status"] == "ok"
-    assert len(data["tools"]) == 4
+    assert len(data["tools"]) == 7
 
 
 def test_http_tool_call(http_base):
