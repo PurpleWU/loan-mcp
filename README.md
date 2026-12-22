@@ -46,6 +46,14 @@ python -m loan_mcp --http --port 7860
 python -m loan_mcp --selftest
 ```
 
+Docker（云端托管用，仓库根目录已带 Dockerfile，监听 7860）：
+
+```bash
+docker build -t loan-mcp .
+docker run -p 7860:7860 loan-mcp
+curl -s localhost:7860/health
+```
+
 客户端配置示例（stdio）：
 
 ```json

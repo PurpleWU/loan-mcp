@@ -1,0 +1,11 @@
+.git
+.gitignore
+.pytest_cache
+.coverage
+htmlcov
+__pycache__
+*.egg-info
+.venv
+venv
+.DS_Store
+tests
