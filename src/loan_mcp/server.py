@@ -16,11 +16,12 @@ from __future__ import annotations
 import json
 import sys
 
+from . import __version__
 from .tools import call_tool, tool_schemas
 
 PROTOCOL_VERSION = "2025-06-18"
 SERVER_NAME = "loan-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = __version__
 
 PARSE_ERROR = -32700
 METHOD_NOT_FOUND = -32601

@@ -36,6 +36,17 @@ def test_initialize(server):
     assert "tools" in res["result"]["capabilities"]
 
 
+def test_initialize_version_matches_package(server):
+    """serverInfo.version 必须与分发包版本同源，防止再次出现 0.1.1 代码报 0.1.0 的脱节。"""
+    from importlib.metadata import version as dist_version
+
+    from loan_mcp import __version__
+
+    res = server.handle(rpc("initialize"))
+    assert res["result"]["serverInfo"]["version"] == __version__
+    assert __version__ == dist_version("loan-mcp")
+
+
 def test_notification_has_no_response(server):
     assert server.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
 

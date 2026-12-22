@@ -1,6 +1,6 @@
 [project]
 name = "loan-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "零依赖的贷款测算 MCP：双口径月供、真实年化（IRR/单利）、提前还款、可贷额度、本金虚增拆解、余额表、真实现金流判例库"
 requires-python = ">=3.10"
 dependencies = []
