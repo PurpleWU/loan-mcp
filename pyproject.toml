@@ -1,0 +1,23 @@
+[project]
+name = "loan-mcp"
+version = "0.1.0"
+description = "零依赖的贷款测算 MCP：等额本息/本金、真实年化（IRR）、提前还款、可贷额度"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
+
+[project.scripts]
+loan-mcp = "loan_mcp.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
